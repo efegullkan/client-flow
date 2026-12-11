@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" width="1200" height="340" role="img" aria-label="ClientFlow – client management, invoicing and Stripe payments">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f172a"/>
+      <stop offset="1" stop-color="#1e3a8a"/>
+    </linearGradient>
+    <linearGradient id="line" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#60a5fa" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#93c5fd"/>
+      <stop offset="1" stop-color="#60a5fa" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#020617" flood-opacity="0.45"/>
+    </filter>
+    <style>
+      .t{font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
+      @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+      @keyframes drift{from{stroke-dashoffset:0}to{stroke-dashoffset:-120}}
+      @keyframes pop{0%,55%{opacity:0;transform:scale(.6)}65%{opacity:1;transform:scale(1.12)}72%,100%{opacity:1;transform:scale(1)}}
+      @keyframes fade{0%,50%{opacity:1}60%,100%{opacity:0}}
+      @keyframes bar{0%{transform:scaleY(.15)}60%,100%{transform:scaleY(1)}}
+      @keyframes blink{0%,100%{opacity:.25}50%{opacity:.9}}
+      .card{animation:float 6s ease-in-out infinite;transform-box:fill-box}
+      .flow{stroke-dasharray:6 14;animation:drift 3s linear infinite}
+      .paid{animation:pop 5s ease-out infinite;transform-box:fill-box;transform-origin:center}
+      .sent{animation:fade 5s ease-out infinite}
+      .b{transform-box:fill-box;transform-origin:bottom;animation:bar 3.2s ease-out infinite alternate}
+      .b2{animation-delay:.25s}.b3{animation-delay:.5s}.b4{animation-delay:.75s}.b5{animation-delay:1s}
+      .dot{animation:blink 2.4s ease-in-out infinite}
+    </style>
+  </defs>
+  <rect width="1200" height="340" rx="18" fill="url(#bg)"/>
+  <g opacity="0.14" stroke="#93c5fd">
+    <path d="M0 60H1200M0 120H1200M0 180H1200M0 240H1200M0 300H1200"/>
+    <path d="M100 0V340M300 0V340M500 0V340M700 0V340M900 0V340M1100 0V340"/>
+  </g>
+  <circle class="dot" cx="80" cy="60" r="3" fill="#93c5fd"/>
+  <circle class="dot" cx="640" cy="300" r="3" fill="#93c5fd" style="animation-delay:.8s"/>
+  <circle class="dot" cx="1120" cy="90" r="3" fill="#93c5fd" style="animation-delay:1.4s"/>
+
+  <!-- logo + title -->
+  <g transform="translate(70 92)">
+    <rect width="56" height="56" rx="14" fill="#2563eb"/>
+    <path d="M18 17h20a3 3 0 0 1 3 3v22l-5-3-5 3-5-3-5 3V20a3 3 0 0 1 3-3z" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M22 26h12M22 32h8" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <text class="t" x="146" y="135" font-size="52" font-weight="700" fill="#ffffff">ClientFlow</text>
+  <text class="t" x="72" y="196" font-size="24" fill="#dbeafe">Clients, projects and invoices in one place.</text>
+  <text class="t" x="72" y="230" font-size="24" fill="#93c5fd">Paid faster with Stripe Checkout.</text>
+  <g class="t" font-size="15" font-weight="600" fill="#e0e7ff">
+    <rect x="72" y="262" width="104" height="30" rx="15" fill="#ffffff" fill-opacity="0.12"/><text x="124" y="282" text-anchor="middle">Next.js 16</text>
+    <rect x="186" y="262" width="104" height="30" rx="15" fill="#ffffff" fill-opacity="0.12"/><text x="238" y="282" text-anchor="middle">Supabase</text>
+    <rect x="300" y="262" width="84" height="30" rx="15" fill="#ffffff" fill-opacity="0.12"/><text x="342" y="282" text-anchor="middle">Stripe</text>
+    <rect x="394" y="262" width="120" height="30" rx="15" fill="#ffffff" fill-opacity="0.12"/><text x="454" y="282" text-anchor="middle">TypeScript</text>
+  </g>
+
+  <!-- flowing line from card to chart -->
+  <path class="flow" d="M690 170 C 760 170, 780 170, 850 170" stroke="url(#line)" stroke-width="3" fill="none" stroke-linecap="round"/>
+
+  <!-- invoice card -->
+  <g class="card" filter="url(#shadow)">
+    <rect x="560" y="46" width="250" height="248" rx="14" fill="#ffffff"/>
+    <text class="t" x="580" y="80" font-size="13" font-weight="700" fill="#0f172a">Northwind Studio</text>
+    <text class="t" x="790" y="80" font-size="12" text-anchor="end" fill="#64748b">INV-0042</text>
+    <rect x="580" y="94" width="210" height="1" fill="#e2e8f0"/>
+    <g class="t" font-size="12" fill="#334155">
+      <text x="580" y="120">Design system</text><text x="790" y="120" text-anchor="end">$1,800.00</text>
+      <text x="580" y="144">UX research (12h)</text><text x="790" y="144" text-anchor="end">$1,140.00</text>
+      <text x="580" y="168" fill="#64748b">Tax (8%)</text><text x="790" y="168" text-anchor="end" fill="#64748b">$235.20</text>
+    </g>
+    <rect x="580" y="182" width="210" height="1" fill="#e2e8f0"/>
+    <text class="t" x="580" y="212" font-size="14" font-weight="700" fill="#0f172a">Total</text>
+    <text class="t" x="790" y="212" font-size="17" font-weight="700" text-anchor="end" fill="#0f172a">$3,175.20</text>
+    <rect x="580" y="236" width="210" height="38" rx="9" fill="#2563eb"/>
+    <text class="t sent" x="685" y="260" font-size="14" font-weight="600" text-anchor="middle" fill="#fff">Pay $3,175.20</text>
+    <g class="paid">
+      <rect x="580" y="236" width="210" height="38" rx="9" fill="#059669"/>
+      <text class="t" x="685" y="260" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">✓ Paid</text>
+    </g>
+  </g>
+
+  <!-- revenue chart -->
+  <g transform="translate(850 78)">
+    <rect width="290" height="216" rx="14" fill="#ffffff" fill-opacity="0.09" stroke="#93c5fd" stroke-opacity="0.35"/>
+    <text class="t" x="20" y="34" font-size="13" font-weight="600" fill="#dbeafe">Monthly revenue</text>
+    <g fill="#60a5fa">
+      <rect class="b b1" x="28" y="110" width="30" height="70" rx="4"/>
+      <rect class="b b2" x="68" y="84" width="30" height="96" rx="4"/>
+      <rect class="b b3" x="108" y="120" width="30" height="60" rx="4"/>
+      <rect class="b b4" x="148" y="68" width="30" height="112" rx="4"/>
+      <rect class="b b5" x="188" y="52" width="30" height="128" rx="4" fill="#93c5fd"/>
+    </g>
+    <path d="M20 180H270" stroke="#93c5fd" stroke-opacity="0.4"/>
+  </g>
+</svg>

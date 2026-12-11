@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 260" width="1200" height="260" role="img" aria-label="Payment flow: customer opens public link, pays with Stripe Checkout, Stripe webhook marks invoice paid, dashboard updates">
+  <defs>
+    <style>
+      .t{font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
+      @keyframes run{0%{offset-distance:0%;opacity:0}6%{opacity:1}94%{opacity:1}100%{offset-distance:100%;opacity:0}}
+      @keyframes glow{0%,100%{stroke:#cbd5e1}50%{stroke:#2563eb}}
+      @keyframes dash{to{stroke-dashoffset:-40}}
+      .pkt{offset-path:path('M150 120 H1050');animation:run 6s linear infinite}
+      .belt{stroke-dasharray:8 8;animation:dash 1.2s linear infinite}
+      .n1{animation:glow 6s infinite}.n2{animation:glow 6s infinite 1.5s}.n3{animation:glow 6s infinite 3s}.n4{animation:glow 6s infinite 4.5s}
+    </style>
+  </defs>
+  <rect width="1200" height="260" rx="16" fill="#f8fafc" stroke="#e2e8f0"/>
+  <path class="belt" d="M150 120 H1050" stroke="#93c5fd" stroke-width="3" fill="none"/>
+  <g class="t" text-anchor="middle">
+    <g>
+      <rect class="n1" x="60" y="70" width="180" height="100" rx="14" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+      <text x="150" y="108" font-size="26">🔗</text>
+      <text x="150" y="136" font-size="15" font-weight="700" fill="#0f172a">Public link</text>
+      <text x="150" y="156" font-size="12" fill="#64748b">/invoice/&lt;token&gt;</text>
+    </g>
+    <g>
+      <rect class="n2" x="330" y="70" width="180" height="100" rx="14" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+      <text x="420" y="108" font-size="26">💳</text>
+      <text x="420" y="136" font-size="15" font-weight="700" fill="#0f172a">Stripe Checkout</text>
+      <text x="420" y="156" font-size="12" fill="#64748b">amount from the database</text>
+    </g>
+    <g>
+      <rect class="n3" x="690" y="70" width="180" height="100" rx="14" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+      <text x="780" y="108" font-size="26">🔐</text>
+      <text x="780" y="136" font-size="15" font-weight="700" fill="#0f172a">Signed webhook</text>
+      <text x="780" y="156" font-size="12" fill="#64748b">verify · dedupe · apply</text>
+    </g>
+    <g>
+      <rect class="n4" x="960" y="70" width="180" height="100" rx="14" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+      <text x="1050" y="108" font-size="26">✅</text>
+      <text x="1050" y="136" font-size="15" font-weight="700" fill="#0f172a">Invoice Paid</text>
+      <text x="1050" y="156" font-size="12" fill="#64748b">dashboard updates</text>
+    </g>
+  </g>
+  <circle class="pkt" r="9" fill="#2563eb"/>
+  <text class="t" x="600" y="228" text-anchor="middle" font-size="13" fill="#64748b">The success redirect never marks an invoice paid. Only a verified webhook can.</text>
+</svg>
